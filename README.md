@@ -7,8 +7,11 @@ A SwiftUI-based dashboard app for visualizing milk industry sales data and forec
 
 ## Screenshots
 
-<img src="https://drive.google.com/file/d/1DF3pAQwSvAKbfaRcOjc1H1_qSJIVH3kq/view?usp=drive_link" width="300"> <img src="https://drive.google.com/file/d/1Jkd6pDA6EI8oTfIEV9EqsvYWPko5REg_/view?usp=sharing" width="300">
-<img src="https://drive.google.com/file/d/1H7feqokf_OO_Te75ani90Mph2buUTfPt/view?usp=sharing" width="300"><img src="https://drive.google.com/file/d/1iMTk0BCV7FKQFTlmG-0mJZ-HgjIYYMwS/view?usp=sharing" width="300">
+<img src="https://drive.google.com/uc?export=view&id=1DF3pAQwSvAKbfaRcOjc1H1_qSJIVH3kq" width="300">
+<img src="https://drive.google.com/uc?export=view&id=1Jkd6pDA6EI8oTfIEV9EqsvYWPko5REg_" width="300">
+<img src="https://drive.google.com/uc?export=view&id=1H7feqokf_OO_Te75ani90Mph2buUTfPt" width="300">
+<img src="https://drive.google.com/uc?export=view&id=1iMTk0BCV7FKQFTlmG-0mJZ-HgjIYYMwS" width="300">
+
 
 ## Features
 
