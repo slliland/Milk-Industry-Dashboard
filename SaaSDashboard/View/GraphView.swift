@@ -1,147 +1,148 @@
-//
 //  GraphView.swift
 //  SaaSDashboard
 //
-//  Created by Shameem Reza on 15/3/22.
-//
+//  Created by Yujian Song on 05/30/25.
+//  Updated 06/xx/25 – horizontal scrolling chart
 
 import SwiftUI
+import Charts
 
 struct GraphView: View {
-    var sales: [Sale]
+    let yearSales: [String: [Sale]]
+    let selectedYears: Set<String>
+
+    /// width per month
+    private let monthWidth: CGFloat = 60
+    /// height of the full chart content
+    private let chartContentHeight: CGFloat = 300
+
     var body: some View {
-        // MARK: GRAPH VIEW
-        VStack(spacing: 20) {
-            // MARK: GRAPH TITLE
-            HStack {
-                Text("Total Sales")
-                    .fontWeight(.bold)
-                
-                Spacer()
-                
-                Menu {
-                    Button("Day"){}
-                    Button("Week"){}
-                    Button("Month"){}
-                    Button("Year"){}
-                } label: {
-                    HStack(spacing: 4) {
-                        Text("this week")
-                        
-                        Image(systemName: "arrowtriangle.down.fill")
-                            .scaleEffect(0.7)
-                    }
-                    .font(.system(size: 14, weight: .bold))
-                    .foregroundColor(.gray)
+        Group {
+            if #available(iOS 16.0, *) {
+                // Allow both horizontal *and* vertical scrolling
+                ScrollView([.horizontal, .vertical], showsIndicators: true) {
+                    MonthYearChart(
+                        yearSales: yearSales,
+                        selectedYears: selectedYears
+                    )
+                    .frame(
+                        width: monthWidth * 12,
+                        height: chartContentHeight
+                    )
+                    .padding(.vertical, 16)  // extra breathing room
                 }
-            } // GRAPH TITLE END
-            
-            // MARK: UNDERLINE
-            HStack(spacing: 10) {
-                Capsule()
-                    .fill(Color("chartColor2"))
-                    .frame(width: 20, height: 8)
-                
-                Text("Sales")
-                    .font(.system(size: 14, weight: .bold))
-                    .foregroundColor(.gray)
-            } // UNDERLINE END
-            .frame(maxWidth: .infinity, alignment: .leading)
-            
-            // MARK: - CHART VIEW
-            ChartView()
-                .padding(.top, 20)
-            
-        }
-        .padding(20)
-        .background(Color.white)
-        .cornerRadius(20)
-        .padding(.top, 25)
-    }
-    
-    @ViewBuilder
-    func ChartView()->some View {
-        GeometryReader{proxy in
-            
-            ZStack {
-                VStack(spacing: 0) {
-                    ForEach(getGraphLines(), id: \.self) {line in
-                        HStack(spacing: 8) {
-                            Text("\(Int(line))")
-                                .font(.caption)
-                                .foregroundColor(.gray)
-                                .frame(height: 20)
-                            
-                            Rectangle()
-                                .fill(Color.gray.opacity(0.2))
-                                .frame(height: 1)
-                        }
-                        .frame(maxHeight: .infinity, alignment: .bottom)
-                        .offset(y: -15) //REMOVE TEXT SIZE
-                    }
-                }
-                
-                HStack {
-                    ForEach(sales) {sale in
-                        VStack(spacing: 0) {
-                            VStack(spacing: 5) {
-                                Capsule()
-                                    .fill(Color("chartColor2"))
-                                
-                                Capsule()
-                                    .fill(Color("chartColor1"))
+            } else {
+                // Fallback remains side-to-side only
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(alignment: .bottom, spacing: 8) {
+                        ForEach(flattenedData(), id: \.sale.id) { item in
+                            VStack {
+                                Rectangle()
+                                    .fill(color(for: item.year))
+                                    .frame(width: 8,
+                                           height: item.sale.sales / 200_000)
+                                Text(monthAbbrev(for: monthNumber(from: item.sale.periodCode)))
+                                    .font(.caption2)
                             }
-                            .frame(width: 8)
-                            .frame(height: getBarHeight(point: sale.sales, size: proxy.size))
-                            
-                            Text(sale.weekDay)
-                                .font(.caption)
-                                .frame(height: 25, alignment: .bottom)
                         }
-                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
                     }
+                    .padding(.vertical)
                 }
-                .padding(.leading, 30)
+                .frame(height: 240)
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
-            
         }
-        .frame(height: 190) // FIXED HEIGHT
+        .frame(maxHeight: 240) // card constraint
+    }   
+
+    private func flattenedData() -> [(year: String, sale: Sale)] {
+        yearSales
+            .filter { selectedYears.contains($0.key) }
+            .flatMap { year, sales in
+                sales.map { (year: year, sale: $0) }
+            }
     }
-    
-    // MARK: - BAR HEIGHT
-    
-    func getBarHeight(point: CGFloat, size: CGSize)->CGFloat {
-        let max = getMAx()
-        let height = (point / max) * (size.height - 45)
-        
-        return height
+
+    private func color(for year: String) -> Color {
+        let all = Array(yearSales.keys).sorted()
+        guard let idx = all.firstIndex(of: year) else { return .gray }
+        let palette: [Color] = [.pink, .green, .blue, .orange]
+        return palette[idx % palette.count]
     }
-    
-    // MARK: - GET SAMPLE LINE BASED ON MAX
-    func getGraphLines()->[CGFloat] {
-        let max = getMAx()
-        
-        var lines: [CGFloat] = []
-        
-        for index in 1...4 {
-            let progress = max / 4
-            lines.append(max - (progress * CGFloat(index)))
+
+    private func monthNumber(from code: String) -> Int {
+        switch code.prefix(3).lowercased() {
+        case "jan": return 1; case "feb": return 2
+        case "mar": return 3; case "apr": return 4
+        case "may": return 5; case "jun": return 6
+        case "jul": return 7; case "aug": return 8
+        case "sep": return 9; case "oct": return 10
+        case "nov": return 11; case "dec": return 12
+        default:    return 0
         }
-        return lines
     }
-    
-    // MARK: - GET MAX AMOUNT
-    func getMAx()->CGFloat{
-        let max = sales.max { first, scnd in
-            return scnd.sales > first.sales
-        }?.sales ?? 0
-        return max
+
+    private func monthAbbrev(for num: Int) -> String {
+        let names = ["Jan","Feb","Mar","Apr","May","Jun",
+                     "Jul","Aug","Sep","Oct","Nov","Dec"]
+        guard num >= 1 && num <= 12 else { return "" }
+        return names[num - 1]
     }
 }
 
-struct GraphView_Previews: PreviewProvider {
-    static var previews: some View {
-        ContentView()
+@available(iOS 16.0, *)
+private struct MonthYearChart: View {
+    let yearSales: [String: [Sale]]
+    let selectedYears: Set<String>
+
+    private var plotData: [(year: String, sale: Sale, month: Int)] {
+        var rows: [(String, Sale, Int)] = []
+        for (year, sales) in yearSales where selectedYears.contains(year) {
+            for sale in sales {
+                let m = monthNumber(from: sale.periodCode)
+                rows.append((year: year, sale: sale, month: m))
+            }
+        }
+        return rows
+    }
+
+    var body: some View {
+        Chart {
+            ForEach(plotData, id: \.sale.id) { item in
+                LineMark(
+                    x: .value("Month", item.month),
+                    y: .value("Sales", Double(item.sale.sales))
+                )
+                .foregroundStyle(by: .value("Year", item.year))
+                .symbol(by: .value("Year", item.year))
+                .interpolationMethod(.catmullRom)
+            }
+        }
+        // fixed 1–12 axis, labeled Jan–Dec
+        .chartXAxis {
+            AxisMarks(values: Array(1...12)) { val in
+                AxisValueLabel(monthAbbrev(for: val.as(Int.self) ?? 0))
+            }
+        }
+        .chartYAxis { AxisMarks() }
+        .chartLegend(position: .bottom)
+    }
+
+    private func monthNumber(from code: String) -> Int {
+        switch code.prefix(3).lowercased() {
+        case "jan": return 1; case "feb": return 2
+        case "mar": return 3; case "apr": return 4
+        case "may": return 5; case "jun": return 6
+        case "jul": return 7; case "aug": return 8
+        case "sep": return 9; case "oct": return 10
+        case "nov": return 11; case "dec": return 12
+        default:    return 0
+        }
+    }
+
+    private func monthAbbrev(for num: Int) -> String {
+        let names = ["Jan","Feb","Mar","Apr","May","Jun",
+                     "Jul","Aug","Sep","Oct","Nov","Dec"]
+        guard num >= 1 && num <= 12 else { return "" }
+        return names[num - 1]
     }
 }

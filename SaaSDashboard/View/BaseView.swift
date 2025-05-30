@@ -23,13 +23,13 @@ struct BaseView: View {
                  Home()
                      .modifier(BGModifier())
                      .tag("home")
-                 Text("Graph")
+                 GraphTabView()
                      .modifier(BGModifier())
                      .tag("chart")
-                 Text("Message")
+                 ChartThumbnailView()
                      .modifier(BGModifier())
-                     .tag("chat")
-                 Text("Settings")
+                     .tag("forecast")
+                 SettingsView()
                      .modifier(BGModifier())
                      .tag("setting")
              } // END NAV ITEM
@@ -57,7 +57,7 @@ struct BaseView: View {
                 .offset(y: -20)
                 .padding(.horizontal, -15)
                 
-                TabButton(image: "chat")
+                TabButton(image: "forecast")
                 TabButton(image: "setting")
 
             }

@@ -7,6 +7,21 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A095FBC52DEA0AB100FE729E /* ForecastService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A095FBC42DEA0AB000FE729E /* ForecastService.swift */; };
+		A095FBC72DEA0AC000FE729E /* ForecastView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A095FBC62DEA0ABF00FE729E /* ForecastView.swift */; };
+		A095FBC92DEA0D4A00FE729E /* ChartThumbnailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A095FBC82DEA0D4100FE729E /* ChartThumbnailView.swift */; };
+		A095FBCB2DEA0D5900FE729E /* ForecastDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A095FBCA2DEA0D5600FE729E /* ForecastDetailView.swift */; };
+		A09A39AC2DE11E21002C57F5 /* APIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A09A39AB2DE11E1D002C57F5 /* APIService.swift */; };
+		A09A39AE2DE11E41002C57F5 /* DashboardViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A09A39AD2DE11E3D002C57F5 /* DashboardViewModel.swift */; };
+		A09A39CE2DE12560002C57F5 /* Brand.swift in Sources */ = {isa = PBXBuildFile; fileRef = A09A39CD2DE1255E002C57F5 /* Brand.swift */; };
+		A09A39D02DE12570002C57F5 /* Region.swift in Sources */ = {isa = PBXBuildFile; fileRef = A09A39CF2DE1256F002C57F5 /* Region.swift */; };
+		A09A39D22DE125D1002C57F5 /* Period.swift in Sources */ = {isa = PBXBuildFile; fileRef = A09A39D12DE125D0002C57F5 /* Period.swift */; };
+		A09A39D42DE125E7002C57F5 /* Score.swift in Sources */ = {isa = PBXBuildFile; fileRef = A09A39D32DE125E6002C57F5 /* Score.swift */; };
+		A0C186AD2DE982770053CA7E /* KPIBox.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0C186AC2DE982700053CA7E /* KPIBox.swift */; };
+		A0C186B12DE984740053CA7E /* GraphTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0C186B02DE984720053CA7E /* GraphTabView.swift */; };
+		A0CEE36C2DE976CD0052B6B9 /* FullscreenChartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0CEE36B2DE976CB0052B6B9 /* FullscreenChartView.swift */; };
+		A0D95D762DE9DC3F00ECF1BD /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0D95D752DE9DC3E00ECF1BD /* SettingsView.swift */; };
+		A0D95D782DE9E7EC00ECF1BD /* TranslationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0D95D772DE9E7EB00ECF1BD /* TranslationService.swift */; };
 		BF21838427E100D7001C46DA /* GraphView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF21838327E100D7001C46DA /* GraphView.swift */; };
 		BF21838627E1012B001C46DA /* Sales.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF21838527E1012B001C46DA /* Sales.swift */; };
 		BF75593C27DFC9BA00F5CE1A /* SaaSDashboardApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF75593B27DFC9BA00F5CE1A /* SaaSDashboardApp.swift */; };
@@ -19,6 +34,22 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		A095FBC42DEA0AB000FE729E /* ForecastService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForecastService.swift; sourceTree = "<group>"; };
+		A095FBC62DEA0ABF00FE729E /* ForecastView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForecastView.swift; sourceTree = "<group>"; };
+		A095FBC82DEA0D4100FE729E /* ChartThumbnailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChartThumbnailView.swift; sourceTree = "<group>"; };
+		A095FBCA2DEA0D5600FE729E /* ForecastDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForecastDetailView.swift; sourceTree = "<group>"; };
+		A09A39AB2DE11E1D002C57F5 /* APIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIService.swift; sourceTree = "<group>"; };
+		A09A39AD2DE11E3D002C57F5 /* DashboardViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardViewModel.swift; sourceTree = "<group>"; };
+		A09A39CC2DE121BE002C57F5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		A09A39CD2DE1255E002C57F5 /* Brand.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Brand.swift; sourceTree = "<group>"; };
+		A09A39CF2DE1256F002C57F5 /* Region.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Region.swift; sourceTree = "<group>"; };
+		A09A39D12DE125D0002C57F5 /* Period.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Period.swift; sourceTree = "<group>"; };
+		A09A39D32DE125E6002C57F5 /* Score.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Score.swift; sourceTree = "<group>"; };
+		A0C186AC2DE982700053CA7E /* KPIBox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KPIBox.swift; sourceTree = "<group>"; };
+		A0C186B02DE984720053CA7E /* GraphTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GraphTabView.swift; sourceTree = "<group>"; };
+		A0CEE36B2DE976CB0052B6B9 /* FullscreenChartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FullscreenChartView.swift; sourceTree = "<group>"; };
+		A0D95D752DE9DC3E00ECF1BD /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		A0D95D772DE9E7EB00ECF1BD /* TranslationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranslationService.swift; sourceTree = "<group>"; };
 		BF21838327E100D7001C46DA /* GraphView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GraphView.swift; sourceTree = "<group>"; };
 		BF21838527E1012B001C46DA /* Sales.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sales.swift; sourceTree = "<group>"; };
 		BF75593827DFC9BA00F5CE1A /* SaaSDashboard.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SaaSDashboard.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -42,6 +73,30 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		A09A39AA2DE11E11002C57F5 /* API */ = {
+			isa = PBXGroup;
+			children = (
+				A095FBC42DEA0AB000FE729E /* ForecastService.swift */,
+				A09A39D32DE125E6002C57F5 /* Score.swift */,
+				A09A39D12DE125D0002C57F5 /* Period.swift */,
+				A09A39CF2DE1256F002C57F5 /* Region.swift */,
+				A09A39CD2DE1255E002C57F5 /* Brand.swift */,
+				A09A39AB2DE11E1D002C57F5 /* APIService.swift */,
+			);
+			path = API;
+			sourceTree = "<group>";
+		};
+		A0C186AB2DE982680053CA7E /* Helpers */ = {
+			isa = PBXGroup;
+			children = (
+				A095FBCA2DEA0D5600FE729E /* ForecastDetailView.swift */,
+				A095FBC82DEA0D4100FE729E /* ChartThumbnailView.swift */,
+				A0D95D772DE9E7EB00ECF1BD /* TranslationService.swift */,
+				A0C186AC2DE982700053CA7E /* KPIBox.swift */,
+			);
+			path = Helpers;
+			sourceTree = "<group>";
+		};
 		BF75592F27DFC9B900F5CE1A = {
 			isa = PBXGroup;
 			children = (
@@ -61,6 +116,9 @@
 		BF75593A27DFC9BA00F5CE1A /* SaaSDashboard */ = {
 			isa = PBXGroup;
 			children = (
+				A0C186AB2DE982680053CA7E /* Helpers */,
+				A09A39CC2DE121BE002C57F5 /* Info.plist */,
+				A09A39AA2DE11E11002C57F5 /* API */,
 				BF75594C27DFD70200F5CE1A /* Model */,
 				BF75594B27DFD6FA00F5CE1A /* View */,
 				BF75593B27DFC9BA00F5CE1A /* SaaSDashboardApp.swift */,
@@ -83,6 +141,11 @@
 		BF75594B27DFD6FA00F5CE1A /* View */ = {
 			isa = PBXGroup;
 			children = (
+				A095FBC62DEA0ABF00FE729E /* ForecastView.swift */,
+				A0D95D752DE9DC3E00ECF1BD /* SettingsView.swift */,
+				A0C186B02DE984720053CA7E /* GraphTabView.swift */,
+				A0CEE36B2DE976CB0052B6B9 /* FullscreenChartView.swift */,
+				A09A39AD2DE11E3D002C57F5 /* DashboardViewModel.swift */,
 				BF75594D27DFD71700F5CE1A /* BaseView.swift */,
 				BF75594F27DFDD5D00F5CE1A /* Home.swift */,
 				BF21838327E100D7001C46DA /* GraphView.swift */,
@@ -172,9 +235,24 @@
 				BF21838427E100D7001C46DA /* GraphView.swift in Sources */,
 				BF75594E27DFD71700F5CE1A /* BaseView.swift in Sources */,
 				BF75593E27DFC9BA00F5CE1A /* ContentView.swift in Sources */,
+				A09A39CE2DE12560002C57F5 /* Brand.swift in Sources */,
+				A09A39AE2DE11E41002C57F5 /* DashboardViewModel.swift in Sources */,
 				BF21838627E1012B001C46DA /* Sales.swift in Sources */,
+				A0C186AD2DE982770053CA7E /* KPIBox.swift in Sources */,
 				BF75595027DFDD5D00F5CE1A /* Home.swift in Sources */,
+				A095FBCB2DEA0D5900FE729E /* ForecastDetailView.swift in Sources */,
+				A095FBC92DEA0D4A00FE729E /* ChartThumbnailView.swift in Sources */,
+				A0CEE36C2DE976CD0052B6B9 /* FullscreenChartView.swift in Sources */,
+				A095FBC72DEA0AC000FE729E /* ForecastView.swift in Sources */,
+				A0D95D762DE9DC3F00ECF1BD /* SettingsView.swift in Sources */,
+				A095FBC52DEA0AB100FE729E /* ForecastService.swift in Sources */,
+				A09A39D02DE12570002C57F5 /* Region.swift in Sources */,
+				A0C186B12DE984740053CA7E /* GraphTabView.swift in Sources */,
+				A09A39D42DE125E7002C57F5 /* Score.swift in Sources */,
 				BF75593C27DFC9BA00F5CE1A /* SaaSDashboardApp.swift in Sources */,
+				A09A39AC2DE11E21002C57F5 /* APIService.swift in Sources */,
+				A0D95D782DE9E7EC00ECF1BD /* TranslationService.swift in Sources */,
+				A09A39D22DE125D1002C57F5 /* Period.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -307,6 +385,7 @@
 				DEVELOPMENT_ASSET_PATHS = "\"SaaSDashboard/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = SaaSDashboard/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -336,6 +415,7 @@
 				DEVELOPMENT_ASSET_PATHS = "\"SaaSDashboard/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = SaaSDashboard/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
