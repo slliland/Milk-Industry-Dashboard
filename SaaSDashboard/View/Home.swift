@@ -1,8 +1,10 @@
+//
 //  Home.swift
 //  SaaSDashboard
 //
 //  Created by Shameem Reza on 15/3/22.
-//  Updated 05/30/25 – KPI summary + high-end milk comparison chart
+//  Updated 05/30/25 – KPI summary + thumbnail chart + horizontal margins + blurred header
+//
 
 import SwiftUI
 
@@ -21,7 +23,7 @@ struct Home: View {
     var body: some View {
         ZStack {
             Color("BG").ignoresSafeArea()
-            
+
             if vm.isLoading {
                 ProgressView().scaleEffect(1.5)
             } else {
@@ -29,8 +31,8 @@ struct Home: View {
                     VStack(spacing: 18) {
                         header
                         kpiSummary
-                        
-                        // ── Chart + toggles card ─────────────────
+
+                        // ── Chart + toggles card with thumbnail ─────────────────
                         ZStack(alignment: .bottomTrailing) {
                             VStack(spacing: 12) {
                                 HStack { Spacer()
@@ -38,7 +40,8 @@ struct Home: View {
                                         .font(.caption2)
                                         .foregroundColor(.gray)
                                 }
-                                
+
+                                // Year toggles
                                 ScrollView(.horizontal, showsIndicators: false) {
                                     HStack(spacing: 12) {
                                         ForEach(years, id: \.self) { y in
@@ -55,8 +58,8 @@ struct Home: View {
                                                     .padding(.horizontal, 12)
                                                     .background(
                                                         selectedYears.contains(y)
-                                                        ? Color.accentColor.opacity(0.2)
-                                                        : Color.clear
+                                                            ? Color.accentColor.opacity(0.2)
+                                                            : Color.clear
                                                     )
                                                     .cornerRadius(8)
                                             }
@@ -64,13 +67,26 @@ struct Home: View {
                                     }
                                     .padding(.horizontal, 4)
                                 }
-                                
-                                GraphView(
-                                    yearSales: vm.yearSales,
-                                    selectedYears: selectedYears
-                                )
-                                .frame(height: 230)
-                                
+
+                                // Thumbnail GraphView
+                                Button {
+                                    showingFullScreen = true
+                                } label: {
+                                    GraphView(
+                                        yearSales: vm.yearSales,
+                                        selectedYears: selectedYears,
+                                        thumbnail: true
+                                    )
+                                    .aspectRatio(16/9, contentMode: .fill)
+                                    .frame(height: 140)
+                                    .clipped()
+                                    .overlay(
+                                        RoundedRectangle(cornerRadius: 12)
+                                            .stroke(Color.gray.opacity(0.2), lineWidth: 1)
+                                    )
+                                    .cornerRadius(12)
+                                }
+
                                 HStack {
                                     Text("Period")
                                         .font(.caption2)
@@ -84,8 +100,8 @@ struct Home: View {
                             .shadow(color: Color.black.opacity(0.05),
                                     radius: 8, x: 0, y: 4)
                             .padding(.top, 16)
-                            
-                            // ── Full-screen button ─────────────────
+
+                            // Full-screen expand button
                             Button {
                                 showingFullScreen = true
                             } label: {
@@ -99,56 +115,63 @@ struct Home: View {
                         .onAppear {
                             selectedYears = Set(vm.yearSales.keys)
                         }
-                        
+
                         industryInsights
                         topSellingBrand
                     }
-                    .padding()
+                    // ── Horizontal + vertical margins for all cards ────────────────
+                    .padding(.horizontal, 20)
+                    .padding(.vertical, 12)
                 }
             }
         }
-            // ── Full-screen overlay ───────────────────────
-            .fullScreenCover(isPresented: $showingFullScreen) {
-                FullscreenChartView(
-                    yearSales: vm.yearSales,
-                    selectedYears: selectedYears,
-                    dismiss: { showingFullScreen = false }
-                )
-            }
+        // Full-screen overlay
+        .fullScreenCover(isPresented: $showingFullScreen) {
+            FullscreenChartView(
+                yearSales: vm.yearSales,
+                selectedYears: selectedYears,
+                dismiss: { showingFullScreen = false }
+            )
         }
-    
+    }
 
-
-
-    // MARK: Header
+    // MARK: Blurred Header
     private var header: some View {
-        HStack {
-            VStack  {
-                Text("Milk Industry Dashboard")
-                    .font(.title.bold())
-                Text("Key metrics & insights")
-                    .fontWeight(.semibold)
-                    .foregroundColor(.gray)
+        ZStack {
+            RoundedRectangle(cornerRadius: 18)
+                .fill(.ultraThinMaterial)
+                .shadow(radius: 5, x: 0, y: 2)
+
+            HStack {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Milk Industry Dashboard")
+                        .font(.title.bold())
+                    Text("Key metrics & insights")
+                        .font(.subheadline)
+                        .foregroundColor(.gray)
+                }
+                Spacer()
+                Button { } label: {
+                    Image(systemName: "bell")
+                        .font(.title2)
+                        .foregroundColor(.gray)
+                        .overlay(
+                            Text("2")
+                                .font(.caption2.bold())
+                                .foregroundColor(.white)
+                                .padding(6)
+                                .background(Color.pink)
+                                .clipShape(Circle())
+                                .offset(x: 10, y: -10)
+                        )
+                }
+                .padding(8)
+                .background(.ultraThinMaterial)
+                .clipShape(Circle())
             }
-            Spacer()
-            Button { } label: {
-                Image(systemName: "bell")
-                    .font(.title)
-                    .foregroundColor(.gray)
-                    .overlay(
-                        Text("2")
-                            .font(.caption2.bold())
-                            .foregroundColor(.white)
-                            .padding(6)
-                            .background(Color.pink)
-                            .clipShape(Circle())
-                            .offset(x: 10, y: -10)
-                    )
-            }
-            .padding(8)
-            .background(Color.white)
-            .clipShape(Circle())
+            .padding()
         }
+        // no maxWidth: respects the parent VStack's padding
     }
 
     // MARK: KPI Summary
@@ -157,15 +180,11 @@ struct Home: View {
             KPIBox(title: "Total Volume",
                    value: "\(Int(totalVolume))",
                    icon: "sum")
-            
             Spacer()
-            
             KPIBox(title: "Avg. Volume",
                    value: "\(Int(averageVolume))",
                    icon: "chart.bar")
-            
             Spacer()
-            
             KPIBox(title: "Top Brand",
                    value: vm.topProduct.name,
                    icon: "star.fill")
@@ -175,8 +194,7 @@ struct Home: View {
         .cornerRadius(18)
         .padding(.bottom, -25)
     }
-
-
+    
     // MARK: Industry Insights
     private var industryInsights: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -188,7 +206,7 @@ struct Home: View {
                 let last = vm.sales.last!.sales
                 let mom = (last - prev) / prev * 100
                 let momString = String(format: "%.1f%%", mom)
-                
+
                 Text("• MoM Sales Change: \(momString)")
                     .fontWeight(.bold)
                     .foregroundColor(mom >= 0 ? .green : .red)
@@ -202,14 +220,16 @@ struct Home: View {
             if let best = vm.sales
                 .enumerated()
                 .dropFirst()
-                .map({ idx, s in
+                .map({ idx, sale in
                     let prior = vm.sales[idx - 1].sales
-                    return (s.weekDay, (s.sales - prior) / prior * 100)
+                    return (day: sale.weekDay, change: (sale.sales - prior) / prior * 100)
                 })
-                .max(by: { $0.1 < $1.1 })
+                .max(by: { lhs, rhs in
+                    lhs.change < rhs.change
+                })
             {
-                let bestString = String(format: "%.1f%%", best.1)
-                Text("• Fastest-growing: \(best.0) (\(bestString))")
+                let bestString = String(format: "%.1f%%", best.change)
+                Text("• Fastest-growing: \(best.day) (\(bestString))")
                     .fontWeight(.bold)
             }
         }
@@ -217,7 +237,6 @@ struct Home: View {
         .background(Color.white)
         .cornerRadius(18)
     }
-
 
     // MARK: Top Selling Brand
     private var topSellingBrand: some View {
@@ -234,7 +253,6 @@ struct Home: View {
                     .padding(12)
                     .background(Color.gray.opacity(0.25))
                     .clipShape(Circle())
-
                 VStack(alignment: .leading, spacing: 6) {
                     Text(vm.topProduct.name)
                         .fontWeight(.bold)
@@ -252,7 +270,7 @@ struct Home: View {
     }
 }
 
-// Reusable KPI box
+// MARK: Reusable KPI box
 private struct KPIBox: View {
     let title: String
     let value: String
@@ -266,10 +284,8 @@ private struct KPIBox: View {
                 .padding(8)
                 .background(Color.gray.opacity(0.2))
                 .clipShape(Circle())
-
             Text(value)
                 .font(.title3.bold())
-
             Text(title)
                 .font(.caption)
                 .foregroundColor(.gray)

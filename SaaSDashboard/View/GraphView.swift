@@ -4,43 +4,53 @@
 //  Created by Yujian Song on 05/30/25.
 //  Updated 06/xx/25 – horizontal scrolling chart
 
+
 import SwiftUI
 import Charts
 
 struct GraphView: View {
     let yearSales: [String: [Sale]]
     let selectedYears: Set<String>
+    var thumbnail: Bool = false   // NEW: toggle thumbnail mode
 
-    /// width per month
-    private let monthWidth: CGFloat = 60
-    /// height of the full chart content
-    private let chartContentHeight: CGFloat = 300
+    // adjust widths/heights based on mode
+    private var monthWidth: CGFloat { thumbnail ? 30 : 60 }
+    private var chartContentHeight: CGFloat { thumbnail ? 120 : 300 }
 
     var body: some View {
         Group {
             if #available(iOS 16.0, *) {
-                // Allow both horizontal *and* vertical scrolling
-                ScrollView([.horizontal, .vertical], showsIndicators: true) {
-                    MonthYearChart(
-                        yearSales: yearSales,
-                        selectedYears: selectedYears
-                    )
-                    .frame(
-                        width: monthWidth * 12,
-                        height: chartContentHeight
-                    )
-                    .padding(.vertical, 16)  // extra breathing room
+                if thumbnail {
+                    // Thumbnail: full 12-month chart, no scrolling
+                    MonthYearChart(yearSales: yearSales, selectedYears: selectedYears)
+                        .frame(
+                            width: monthWidth * 12,
+                            height: chartContentHeight
+                        )
+                        .padding(.vertical, 8)
+                } else {
+                    // Full: scrollable both directions
+                    ScrollView([.horizontal, .vertical], showsIndicators: true) {
+                        MonthYearChart(yearSales: yearSales, selectedYears: selectedYears)
+                            .frame(
+                                width: monthWidth * 12,
+                                height: chartContentHeight
+                            )
+                            .padding(.vertical, 16)
+                    }
                 }
             } else {
-                // Fallback remains side-to-side only
+                // iOS 15 fallback: simple bar chart
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(alignment: .bottom, spacing: 8) {
                         ForEach(flattenedData(), id: \.sale.id) { item in
                             VStack {
                                 Rectangle()
                                     .fill(color(for: item.year))
-                                    .frame(width: 8,
-                                           height: item.sale.sales / 200_000)
+                                    .frame(
+                                        width: thumbnail ? 8 : 16,
+                                        height: CGFloat(item.sale.sales) / 200_000
+                                    )
                                 Text(monthAbbrev(for: monthNumber(from: item.sale.periodCode)))
                                     .font(.caption2)
                             }
@@ -48,11 +58,11 @@ struct GraphView: View {
                     }
                     .padding(.vertical)
                 }
-                .frame(height: 240)
+                .frame(height: chartContentHeight)
             }
         }
-        .frame(maxHeight: 240) // card constraint
-    }   
+        .frame(maxHeight: chartContentHeight)
+    }
 
     private func flattenedData() -> [(year: String, sale: Sale)] {
         yearSales
@@ -117,7 +127,6 @@ private struct MonthYearChart: View {
                 .interpolationMethod(.catmullRom)
             }
         }
-        // fixed 1–12 axis, labeled Jan–Dec
         .chartXAxis {
             AxisMarks(values: Array(1...12)) { val in
                 AxisValueLabel(monthAbbrev(for: val.as(Int.self) ?? 0))
